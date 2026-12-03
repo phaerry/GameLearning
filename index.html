@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รวมคลังสื่อเกม ห้องเกมสวนสนุก</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap');
+:root{--ink:#24304b;--muted:#68748d;--paper:#fff;--bg:#f4f7ff;--purple:#7657e8;--pink:#ff76a8;--blue:#5aa8f4;--green:#54c9a4;--yellow:#ffc95c;--line:#e7eaf4;--shadow:0 12px 35px #29365b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Prompt',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.hero{padding:38px max(22px,calc((100% - 1180px)/2)) 34px;background:linear-gradient(120deg,#6249d9,#8a68ef 48%,#ff83b2);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:45px solid #ffffff18;border-radius:50%;right:5%;top:-180px}
+.hero-inner{max-width:1180px;margin:auto;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:14px}.logo{width:62px;height:62px;border-radius:20px;background:#ffffff26;display:grid;place-items:center;font-size:34px;box-shadow:inset 0 0 0 1px #ffffff55}
+h1{font-family:'Kanit';font-size:clamp(28px,5vw,48px);line-height:1.15;margin:0}.tagline{margin:8px 0 0;color:#f4edff;font-size:15px}.hero p.desc{max-width:760px;color:#fff;margin:24px 0 20px;line-height:1.8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-btn{padding:11px 18px;border-radius:13px;background:#fff;color:#6049ce;font-weight:600}.hero-btn.ghost{background:#ffffff20;color:white;border:1px solid #ffffff70}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 60px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-5px}.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:17px 19px;box-shadow:var(--shadow)}.stat b{display:block;font:700 28px Kanit;color:var(--purple)}.stat span{font-size:13px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 15px}.section-head h2{font:600 24px Kanit;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.subject-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.subject{background:white;border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center;box-shadow:var(--shadow);transition:.2s;cursor:pointer}.subject:hover,.subject.active{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 10px 24px #7657e826}.subject .emoji{font-size:30px;display:block;margin-bottom:7px}.subject strong{font-size:14px}.subject small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.level-row{display:flex;gap:9px;flex-wrap:wrap}.level{padding:9px 16px;border-radius:99px;background:white;border:1px solid var(--line);color:var(--ink);font-size:13px}.level.active{background:#eeeaff;border-color:#b9a9ff;color:#6049ce;font-weight:600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink)}.toolbar input{flex:1;min-width:190px}
+.primary{background:linear-gradient(110deg,var(--purple),#9b72f5);color:white;border-radius:12px;padding:11px 17px;font-weight:600;box-shadow:0 6px 15px #7657e833}.outline{background:white;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.work-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.thumb{height:160px;background:linear-gradient(135deg,#eeeaff,#e6f6ff);display:grid;place-items:center;font-size:52px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.card-body{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;padding:4px 8px;border-radius:99px;background:#f0edff;color:#654bd2}.chip.level-chip{background:#e8f8f2;color:#238766}.card-body h3{font:600 18px Kanit;margin:0}.card-body p{font-size:13px;color:var(--muted);line-height:1.6;margin:0;white-space:pre-wrap}.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:7px}.card-actions a,.card-actions button{font-size:12px;padding:8px 11px;border-radius:9px;text-decoration:none}.open-link{background:#6650d5;color:white}.edit-btn{background:#f2f3f8;color:#566078}.empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:2px dashed #d8dcef;border-radius:18px;color:var(--muted);background:#ffffff80}.empty span{font-size:42px;display:block;margin-bottom:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-grid h3{font:600 18px Kanit;margin:0 0 8px}.contact-grid p{font-size:13px;color:var(--muted);line-height:1.7}.contact-edit{display:grid;gap:9px}.contact-edit input,.contact-edit textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.footer{text-align:center;color:#8b94a9;font-size:12px;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:#17213b88;z-index:10;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.dialog{background:white;width:min(650px,100%);border-radius:20px;padding:22px;box-shadow:0 25px 80px #11182755}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dialog h2{font:600 22px Kanit;margin:0}.close{background:#f1f2f8;border-radius:50%;width:34px;height:34px;font-size:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#59647c;font-weight:600}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff}.field textarea{min-height:75px;resize:vertical}.hint{font-size:11px;color:#8992a7}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+@media(max-width:850px){.subject-grid{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding-top:27px}.stats{gap:8px}.stat{padding:13px}.subject-grid{gap:8px}.subject{padding:13px 5px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="brand"><div class="logo">🎡</div><div><h1>รวมคลังสื่อเกม<br>ห้องเกมสวนสนุก</h1><div class="tagline">PLAY • LEARN • SHARE — คลังสื่อสร้างสรรค์เพื่อห้องเรียน</div></div></div>
+  <p class="desc">พื้นที่รวบรวมเกมการสอน สื่อการเรียนรู้ และกิจกรรมสร้างบรรยากาศในชั้นเรียน สำหรับคุณครู บุคลากรทางการศึกษา และบุคคลทั่วไป เลือกหมวดหมู่แล้วเข้าใช้งานสื่อได้ทันที</p>
+  <div class="hero-actions"><button class="hero-btn" onclick="openModal()">＋ เพิ่มผลงาน / เพิ่มเกม</button><button class="hero-btn ghost" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">สำรวจคลังเกม ↓</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="stats">
+  <div class="stat"><b id="countAll">0</b><span>ผลงานทั้งหมด</span></div>
+  <div class="stat"><b id="countSubjects">6</b><span>หมวดวิชา</span></div>
+  <div class="stat"><b id="countLevels">3</b><span>ระดับการศึกษา</span></div>
+  <div class="stat"><b>∞</b><span>แบ่งปันไอเดียการเรียนรู้</span></div>
+ </section>
+ <section id="library">
+  <div class="section-head"><div><h2>🧩 เลือกหมวดเกมและสื่อการสอน</h2><p>กดเลือกหมวดเพื่อดูผลงานในคลัง</p></div></div>
+  <div class="subject-grid" id="subjects">
+   <button class="subject" data-subject="ภาษาไทย"><span class="emoji">📚</span><strong>ภาษาไทย</strong><small>อ่าน • เขียน • สะกดคำ</small></button>
+   <button class="subject" data-subject="วิทยาศาสตร์"><span class="emoji">🔬</span><strong>วิทยาศาสตร์</strong><small>ทดลอง • สำรวจ • ค้นพบ</small></button>
+   <button class="subject" data-subject="ภาษาอังกฤษ"><span class="emoji">🔤</span><strong>ภาษาอังกฤษ</strong><small>คำศัพท์ • สนทนา</small></button>
+   <button class="subject" data-subject="สังคมศึกษา"><span class="emoji">🌏</span><strong>สังคมศึกษา</strong><small>ชุมชน • ประวัติศาสตร์</small></button>
+   <button class="subject" data-subject="คณิตศาสตร์"><span class="emoji">➗</span><strong>คณิตศาสตร์</strong><small>คิดเลข • แก้ปัญหา</small></button>
+   <button class="subject" data-subject="เกมจัดบรรยากาศชั้นเรียน"><span class="emoji">🎉</span><strong>เกมจัดบรรยากาศ</strong><small>ละลายพฤติกรรม • เสริมพลัง</small></button>
+  </div>
+  <div class="section-head"><div><h2>🎓 เลือกระดับชั้น</h2><p>กรองสื่อให้เหมาะกับผู้เรียน</p></div></div>
+  <div class="level-row" id="levels">
+   <button class="level active" data-level="ทั้งหมด">ทุกระดับ</button><button class="level" data-level="อนุบาล">🧸 อนุบาล</button><button class="level" data-level="ประถมศึกษา">🎒 ประถมศึกษา</button><button class="level" data-level="มัธยมศึกษา">🧑‍🎓 มัธยมศึกษา</button><button class="level" data-level="ทุกระดับ">🌈 ทุกระดับ</button>
+  </div>
+  <div class="toolbar">
+   <input id="search" placeholder="ค้นหาชื่อเกม ชื่อผลงาน หรือคำอธิบาย...">
+   <select id="sort"><option value="new">เรียง: เพิ่มล่าสุด</option><option value="old">เพิ่มก่อน</option><option value="az">ชื่อ A-Z / ก-ฮ</option></select>
+   <button class="primary" onclick="openModal()">＋ เพิ่มผลงาน</button>
+  </div>
+  <div class="cards" id="cards"></div>
+ </section>
+ <section style="margin-top:38px">
+  <div class="section-head"><div><h2>📮 ช่องทางติดต่อ / ผู้จัดทำ</h2><p>แก้ไขข้อมูลติดต่อให้เป็นของคุณได้</p></div></div>
+  <div class="panel contact-grid">
+   <div><h3 id="contactName">ห้องเกมสวนสนุก</h3><p id="contactDesc">พื้นที่แบ่งปันสื่อและเกมการสอน เพื่อสร้างห้องเรียนที่สนุกและมีความหมาย</p><p>✉️ <span id="contactEmail">your-email@example.com</span><br>🌐 <span id="contactSocial">Facebook / เว็บไซต์ / ช่องทางอื่น ๆ</span></p></div>
+   <div class="contact-edit"><input id="editName" placeholder="ชื่อผู้จัดทำ / หน่วยงาน"><textarea id="editDesc" placeholder="แนะนำตัวหรือรายละเอียด"></textarea><input id="editEmail" placeholder="อีเมล"><input id="editSocial" placeholder="Facebook / Line / เว็บไซต์"><button class="primary" onclick="saveContact()">บันทึกข้อมูลติดต่อ</button></div>
+  </div>
+ </section>
+ <div class="footer">© ห้องเกมสวนสนุก • คลังสื่อเพื่อการเรียนรู้ที่แบ่งปันได้ • ใช้งานง่าย ไม่ต้องเข้าสู่ระบบ</div>
+</main>
+<div class="modal" id="modal">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="modalTitle">เพิ่มผลงานใหม่ในคลัง</h2><button class="close" onclick="closeModal()">×</button></div>
+  <form id="workForm">
+   <input type="hidden" id="editId">
+   <div class="form-grid">
+    <div class="field full"><label>ชื่อเกม / ชื่อผลงาน *</label><input id="title" required placeholder="เช่น เกมตามล่าคำศัพท์"></div>
+    <div class="field"><label>หมวดหมู่ *</label><select id="subject" required><option value="">เลือกหมวด</option><option>ภาษาไทย</option><option>วิทยาศาสตร์</option><option>ภาษาอังกฤษ</option><option>สังคมศึกษา</option><option>คณิตศาสตร์</option><option>เกมจัดบรรยากาศชั้นเรียน</option></select></div>
+    <div class="field"><label>ระดับชั้น *</label><select id="level" required><option value="">เลือกระดับ</option><option>อนุบาล</option><option>ประถมศึกษา</option><option>มัธยมศึกษา</option><option>ทุกระดับ</option></select></div>
+    <div class="field full"><label>ลิงก์เข้าใช้งานเกม / ผลงาน</label><input id="url" type="url" placeholder="https://..."><span class="hint">ใส่ URL เว็บไซต์ เกม Google Drive หรือวิดีโอ (ถ้าไม่มีเว้นว่างได้)</span></div>
+    <div class="field full"><label>คำอธิบาย / วิธีใช้</label><textarea id="description" placeholder="อธิบายเนื้อหา จุดประสงค์ หรือวิธีเล่นโดยย่อ"></textarea></div>
+    <div class="field full"><label>รูปภาพปก / ภาพประกอบ</label><input id="imageFile" type="file" accept="image/*"><span class="hint">รองรับ JPG, PNG, WEBP ภาพจะถูกเก็บไว้ในเบราว์เซอร์นี้</span><div id="imageHint" class="hint"></div></div>
+   </div>
+   <div class="dialog-actions"><button type="button" class="outline" onclick="closeModal()">ยกเลิก</button><button class="primary" type="submit">บันทึกผลงาน</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const DB_NAME='FunRoomLibraryDB', STORE='works';
+let db, works=[], activeSubject='ทั้งหมด', activeLevel='ทั้งหมด';
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allWorks(){return new Promise((resolve,reject)=>{let r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function saveWork(item){return new Promise((resolve,reject)=>{let r=tx('readwrite').put(item);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function removeWork(id){return new Promise((resolve,reject)=>{let r=tx('readwrite').delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let q=$('search').value.toLowerCase(), sort=$('sort').value;
+ let list=works.filter(w=>(activeSubject==='ทั้งหมด'||w.subject===activeSubject)&&(activeLevel==='ทั้งหมด'||w.level===activeLevel||w.level==='ทุกระดับ')&&(`${w.title} ${w.description||''} ${w.subject} ${w.level}`).toLowerCase().includes(q));
+ if(sort==='old')list.sort((a,b)=>a.created-b.created);else if(sort==='az')list.sort((a,b)=>a.title.localeCompare(b.title,'th'));else list.sort((a,b)=>b.created-a.created);
+ $('countAll').textContent=works.length;
+ $('cards').innerHTML=list.length?list.map(w=>`<article class="work-card"><div class="thumb">${w.image?`<img src="${w.image}" alt="${safe(w.title)}">`:'🎮'}</div><div class="card-body"><div class="chips"><span class="chip">${safe(w.subject)}</span><span class="chip level-chip">${safe(w.level)}</span></div><h3>${safe(w.title)}</h3><p>${safe(w.description||'สื่อการเรียนรู้ที่เพิ่มไว้ในคลัง')}</p><div class="card-actions">${w.url?`<a class="open-link" href="${safe(w.url)}" target="_blank" rel="noopener">เปิดเข้าใช้งาน ↗</a>`:'<span class="hint">ยังไม่มีลิงก์เข้าใช้งาน</span>'}<button class="edit-btn" onclick="editWork('${w.id}')">แก้ไข</button><button class="edit-btn" onclick="deleteWork('${w.id}')">ลบ</button></div></div></article>`).join(''):`<div class="empty"><span>🎠</span><strong>ยังไม่มีผลงานในหมวดนี้</strong><div>กด “เพิ่มผลงาน” เพื่อเริ่มสร้างคลังเกมสวนสนุกของคุณ</div></div>`;
+ document.querySelectorAll('.subject').forEach(b=>b.classList.toggle('active',b.dataset.subject===activeSubject));
+ document.querySelectorAll('.level').forEach(b=>b.classList.toggle('active',b.dataset.level===activeLevel));
+}
+function openModal(){ $('workForm').reset();$('editId').value='';$('modalTitle').textContent='เพิ่มผลงานใหม่ในคลัง';$('imageHint').textContent='';$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+async function editWork(id){let w=works.find(x=>x.id===id);if(!w)return;openModal();$('modalTitle').textContent='แก้ไขผลงาน';$('editId').value=w.id;$('title').value=w.title;$('subject').value=w.subject;$('level').value=w.level;$('url').value=w.url||'';$('description').value=w.description||'';$('imageHint').textContent=w.image?'มีรูปเดิมอยู่แล้ว (เลือกไฟล์ใหม่หากต้องการเปลี่ยน)':''}
+async function deleteWork(id){if(!confirm('ต้องการลบผลงานนี้ใช่หรือไม่?'))return;await removeWork(id);works=await allWorks();render()}
+$('workForm').addEventListener('submit',async e=>{e.preventDefault();let id=$('editId').value||crypto.randomUUID(),old=works.find(w=>w.id===id),file=$('imageFile').files[0],image=old?.image||'';if(file){if(file.size>5*1024*1024){alert('กรุณาเลือกรูปภาพขนาดไม่เกิน 5 MB');return}image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+ let url=$('url').value.trim();if(url&&!/^https?:\/\//i.test(url)){alert('ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://');return}
+ await saveWork({id,title:$('title').value.trim(),subject:$('subject').value,level:$('level').value,url,description:$('description').value.trim(),image,created:old?.created||Date.now()});works=await allWorks();render();closeModal()});
+document.querySelectorAll('.subject').forEach(b=>b.addEventListener('click',()=>{activeSubject=activeSubject===b.dataset.subject?'ทั้งหมด':b.dataset.subject;render()}));
+document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{activeLevel=b.dataset.level;render()}));
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
+function saveContact(){let c={name:$('editName').value||'ห้องเกมสวนสนุก',desc:$('editDesc').value||'พื้นที่แบ่งปันสื่อและเกมการสอน เพื่อสร้างห้องเรียนที่สนุกและมีความหมาย',email:$('editEmail').value||'your-email@example.com',social:$('editSocial').value||'Facebook / เว็บไซต์ / ช่องทางอื่น ๆ'};localStorage.setItem('funroomContact',JSON.stringify(c));showContact(c);alert('บันทึกข้อมูลติดต่อแล้ว')}
+function showContact(c){$('contactName').textContent=c.name;$('contactDesc').textContent=c.desc;$('contactEmail').textContent=c.email;$('contactSocial').textContent=c.social;$('editName').value=c.name;$('editDesc').value=c.desc;$('editEmail').value=c.email;$('editSocial').value=c.social}
+(async()=>{try{db=await openDB();works=await allWorks();render();let c=JSON.parse(localStorage.getItem('funroomContact')||'null');if(c)showContact(c)}catch(e){alert('เบราว์เซอร์ไม่รองรับการจัดเก็บข้อมูล กรุณาเปิดด้วย Chrome, Edge หรือ Firefox รุ่นใหม่')}})();
+</script>
+</body>
+</html>
